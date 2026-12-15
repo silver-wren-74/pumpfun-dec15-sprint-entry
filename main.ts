@@ -25,7 +25,7 @@ const TRAIL_GIVEBACK = 0.94;    // sell if value falls to 90% of peak
 const MAX_HOLD_SLOTS = 90;
 const PROBE_AFTER_SLOTS = 4000; // guardrail probes start here
 const PROBE_SOL = 0.011;
-const PROBE_HOLD_SLOTS = 10;
+const PROBE_HOLD_SLOTS = 8;
 const TARGET_ROUND_TRIPS = 26;  // guardrail is 20; keep a buffer
 const MAX_POSITIONS = 5;
 
@@ -152,7 +152,7 @@ function decide(batch: AnyObj): AnyObj[] {
     const age = slot - h.entrySlot;
     let sell = false;
     if (h.probe) {
-      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.08 || ratio <= 0.94) sell = true;
+      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.06 || ratio <= 0.95) sell = true;
     } else {
       if (ratio >= TAKE_PROFIT) sell = true;
       else if (ratio <= STOP_LOSS) sell = true;
