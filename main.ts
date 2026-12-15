@@ -11,7 +11,7 @@ type AnyObj = Record<string, any>;
 const LAMPORTS = 1_000_000_000n;
 
 // --- strategy constants (v1) ---
-const MIN_BUYERS = 28;          // distinct buyers before we join
+const MIN_BUYERS = 40;          // distinct buyers before we join
 const MAX_AGE_SLOTS = 75;      // second wave must still be young
 const MAX_RUNUP = 1.7;          // price vs launch; above this we are chasing
 const MIN_RUNUP = 1.08;         // some lift, not a dead flatline
