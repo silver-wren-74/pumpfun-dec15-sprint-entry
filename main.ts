@@ -11,18 +11,18 @@ type AnyObj = Record<string, any>;
 const LAMPORTS = 1_000_000_000n;
 
 // --- strategy constants (v1) ---
-const MIN_BUYERS = 22;          // distinct buyers before we join
-const MAX_AGE_SLOTS = 240;      // second wave must still be young
-const MAX_RUNUP = 1.8;          // price vs launch; above this we are chasing
-const MIN_RUNUP = 1.0;         // some lift, not a dead flatline
+const MIN_BUYERS = 25;          // distinct buyers before we join
+const MAX_AGE_SLOTS = 400;      // second wave must still be young
+const MAX_RUNUP = 0.85;          // price vs launch; above this we are chasing
+const MIN_RUNUP = 0.45;         // some lift, not a dead flatline
 const MIN_REAL_SOL = 3.0;       // real SOL reserve floor for main entries
 const MIN_BUY_SHARE = 0.65;     // buy volume share of total volume
-const STAKE_SOL = 0.035;         // main entry size
-const TAKE_PROFIT = 1.16;       // take profit vs cost
-const STOP_LOSS = 0.94;         // cut at -9%
+const STAKE_SOL = 0.05;         // main entry size
+const TAKE_PROFIT = 1.20;       // take profit vs cost
+const STOP_LOSS = 0.90;         // cut at -9%
 const TRAIL_ARM = 1.08;         // trailing stop arms at +18%
 const TRAIL_GIVEBACK = 0.94;    // sell if value falls to 90% of peak
-const MAX_HOLD_SLOTS = 60;
+const MAX_HOLD_SLOTS = 100;
 const PROBE_AFTER_SLOTS = 4000; // guardrail probes start here
 const PROBE_SOL = 0.011;
 const PROBE_HOLD_SLOTS = 15;
