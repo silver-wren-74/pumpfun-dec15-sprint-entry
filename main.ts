@@ -11,22 +11,22 @@ type AnyObj = Record<string, any>;
 const LAMPORTS = 1_000_000_000n;
 
 // --- strategy constants (v1) ---
-const MIN_BUYERS = 40;          // distinct buyers before we join
-const MAX_AGE_SLOTS = 75;      // second wave must still be young
-const MAX_RUNUP = 1.7;          // price vs launch; above this we are chasing
-const MIN_RUNUP = 1.08;         // some lift, not a dead flatline
-const MIN_REAL_SOL = 6.0;       // real SOL reserve floor for main entries
-const MIN_BUY_SHARE = 0.75;     // buy volume share of total volume
-const STAKE_SOL = 0.12;         // main entry size
-const TAKE_PROFIT = 1.18;       // take the pop before the dump
-const STOP_LOSS = 0.94;         // cut at -6%
-const TRAIL_ARM = 1.10;         // trailing stop arms at +10%
-const TRAIL_GIVEBACK = 0.93;    // sell if value falls to 93% of peak
-const MAX_HOLD_SLOTS = 80;
-const PROBE_AFTER_SLOTS = 6000; // guardrail probes start here
+const MIN_BUYERS = 35;          // distinct buyers before we join
+const MAX_AGE_SLOTS = 105;      // second wave must still be young
+const MAX_RUNUP = 2.2;          // price vs launch; above this we are chasing
+const MIN_RUNUP = 1.03;         // some lift, not a dead flatline
+const MIN_REAL_SOL = 3.0;       // real SOL reserve floor for main entries
+const MIN_BUY_SHARE = 0.62;     // buy volume share of total volume
+const STAKE_SOL = 0.16;         // main entry size
+const TAKE_PROFIT = 1.30;       // take profit vs cost
+const STOP_LOSS = 0.91;         // cut at -9%
+const TRAIL_ARM = 1.18;         // trailing stop arms at +18%
+const TRAIL_GIVEBACK = 0.90;    // sell if value falls to 90% of peak
+const MAX_HOLD_SLOTS = 140;
+const PROBE_AFTER_SLOTS = 4000; // guardrail probes start here
 const PROBE_SOL = 0.011;
 const PROBE_HOLD_SLOTS = 15;
-const TARGET_ROUND_TRIPS = 0;  // guardrail is 20; keep a buffer
+const TARGET_ROUND_TRIPS = 26;  // guardrail is 20; keep a buffer
 const MAX_POSITIONS = 5;
 
 interface MintInfo {
