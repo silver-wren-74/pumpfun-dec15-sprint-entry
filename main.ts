@@ -15,7 +15,7 @@ const MIN_BUYERS = 20;          // distinct buyers before we join
 const MAX_AGE_SLOTS = 600;      // second wave must still be young
 const MAX_RUNUP = 0.85;          // price vs launch; above this we are chasing
 const MIN_RUNUP = 0.45;         // some lift, not a dead flatline
-const MIN_REAL_SOL = 3.0;       // real SOL reserve floor for main entries
+const MIN_REAL_SOL = 1.2;       // real SOL reserve floor for main entries
 const MIN_BUY_SHARE = 0.35;     // buy volume share of total volume
 const STAKE_SOL = 0.08;         // main entry size
 const TAKE_PROFIT = 1.25;       // take profit vs cost
@@ -188,7 +188,7 @@ function decide(batch: AnyObj): AnyObj[] {
         buyShare >= MIN_BUY_SHARE && slot - m.lastTradeSlot <= 12;
       if (mainOk) {
         const stakeSol = Math.min(STAKE_SOL, maxBuySol);
-        if (stakeSol >= 0.012) {
+        if (stakeSol >= 0.0105) {
           const score = m.buyers.size + buyShare * 40 - Math.abs(runup - 1.4) * 10;
           cands.push({ mint, score, stake: BigInt(Math.floor(stakeSol * 1e9)), probe: false });
         }
