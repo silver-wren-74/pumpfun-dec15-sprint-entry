@@ -204,6 +204,7 @@ function decide(batch: AnyObj): AnyObj[] {
     for (const c of cands) {
       if (slotsFree <= 0 || orders.length >= 16) break;
       if (c.stake > cashLamports / 4n) continue;
+      console.error(`BUY slot=${slot} probe=${c.probe} stake=${c.stake} score=${c.score.toFixed(1)}`);
       orders.push({ side: 'buy', client_id: nextId(), mint: c.mint, quote_lamports: c.stake.toString(), max_slippage_bps: 1000 });
       pendingBuy.add(c.mint);
       everBought.add(c.mint);
