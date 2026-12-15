@@ -11,12 +11,12 @@ type AnyObj = Record<string, any>;
 const LAMPORTS = 1_000_000_000n;
 
 // --- strategy constants (v1) ---
-const MIN_BUYERS = 35;          // distinct buyers before we join
-const MAX_AGE_SLOTS = 90;      // second wave must still be young
-const MAX_RUNUP = 1.9;          // price vs launch; above this we are chasing
-const MIN_RUNUP = 1.10;         // some lift, not a dead flatline
-const MIN_REAL_SOL = 5.0;       // real SOL reserve floor for main entries
-const MIN_BUY_SHARE = 0.70;     // buy volume share of total volume
+const MIN_BUYERS = 28;          // distinct buyers before we join
+const MAX_AGE_SLOTS = 75;      // second wave must still be young
+const MAX_RUNUP = 1.7;          // price vs launch; above this we are chasing
+const MIN_RUNUP = 1.08;         // some lift, not a dead flatline
+const MIN_REAL_SOL = 6.0;       // real SOL reserve floor for main entries
+const MIN_BUY_SHARE = 0.75;     // buy volume share of total volume
 const STAKE_SOL = 0.12;         // main entry size
 const TAKE_PROFIT = 1.18;       // take the pop before the dump
 const STOP_LOSS = 0.94;         // cut at -6%
