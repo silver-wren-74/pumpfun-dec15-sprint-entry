@@ -1,9 +1,9 @@
-// Pump.fun 6H paper sprint bot — second-wave breadth strategy.
-// Idea: most launches die instantly; the survivors show a broad second wave of
-// many distinct small buyers while the price is still close to launch. We only
-// join that wave (never chase a vertical), size small against real reserves,
-// take profit into strength, cut losers fast, and run tiny guardrail probes
-// late so the 20-coin round-trip minimum is met even in a quiet window.
+// Pump.fun 6H paper sprint bot — rare quality waves plus lean guardrail probes.
+// Dev-window iteration showed broad momentum joining loses to curve fees, so
+// main entries are deliberately rare: a very broad, young, buy-dominated wave
+// on a deep reserve. The backbone is tiny 0.011 SOL probes on liquid coins
+// with quick exits, which keeps the 20-coin round-trip guardrail met at
+// minimal fee drag while retaining upside variance in the final window.
 // Deterministic: no clock, no randomness, sorted candidate selection.
 
 type AnyObj = Record<string, any>;
@@ -25,7 +25,7 @@ const TRAIL_GIVEBACK = 0.94;    // sell if value falls to 90% of peak
 const MAX_HOLD_SLOTS = 90;
 const PROBE_AFTER_SLOTS = 4000; // guardrail probes start here
 const PROBE_SOL = 0.011;
-const PROBE_HOLD_SLOTS = 8;
+const PROBE_HOLD_SLOTS = 10;
 const TARGET_ROUND_TRIPS = 26;  // guardrail is 20; keep a buffer
 const MAX_POSITIONS = 5;
 
@@ -152,7 +152,7 @@ function decide(batch: AnyObj): AnyObj[] {
     const age = slot - h.entrySlot;
     let sell = false;
     if (h.probe) {
-      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.06 || ratio <= 0.95) sell = true;
+      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.08 || ratio <= 0.94) sell = true;
     } else {
       if (ratio >= TAKE_PROFIT) sell = true;
       else if (ratio <= STOP_LOSS) sell = true;
@@ -204,7 +204,6 @@ function decide(batch: AnyObj): AnyObj[] {
     for (const c of cands) {
       if (slotsFree <= 0 || orders.length >= 16) break;
       if (c.stake > cashLamports / 4n) continue;
-      console.error(`BUY slot=${slot} probe=${c.probe} stake=${c.stake} score=${c.score.toFixed(1)}`);
       orders.push({ side: 'buy', client_id: nextId(), mint: c.mint, quote_lamports: c.stake.toString(), max_slippage_bps: 1000 });
       pendingBuy.add(c.mint);
       everBought.add(c.mint);
