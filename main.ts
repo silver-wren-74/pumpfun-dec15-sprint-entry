@@ -26,7 +26,7 @@ const MAX_HOLD_SLOTS = 80;
 const PROBE_AFTER_SLOTS = 6000; // guardrail probes start here
 const PROBE_SOL = 0.011;
 const PROBE_HOLD_SLOTS = 15;
-const TARGET_ROUND_TRIPS = 24;  // guardrail is 20; keep a buffer
+const TARGET_ROUND_TRIPS = 0;  // guardrail is 20; keep a buffer
 const MAX_POSITIONS = 5;
 
 interface MintInfo {
