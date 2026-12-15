@@ -23,9 +23,9 @@ const STOP_LOSS = 0.92;         // cut at -9%
 const TRAIL_ARM = 1.08;         // trailing stop arms at +18%
 const TRAIL_GIVEBACK = 0.94;    // sell if value falls to 90% of peak
 const MAX_HOLD_SLOTS = 90;
-const PROBE_AFTER_SLOTS = 1500; // guardrail probes start here
-const PROBE_SOL = 0.02;
-const PROBE_HOLD_SLOTS = 30;
+const PROBE_AFTER_SLOTS = 4000; // guardrail probes start here
+const PROBE_SOL = 0.011;
+const PROBE_HOLD_SLOTS = 15;
 const TARGET_ROUND_TRIPS = 26;  // guardrail is 20; keep a buffer
 const MAX_POSITIONS = 5;
 
@@ -152,7 +152,7 @@ function decide(batch: AnyObj): AnyObj[] {
     const age = slot - h.entrySlot;
     let sell = false;
     if (h.probe) {
-      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.10 || ratio <= 0.95) sell = true;
+      if (age >= PROBE_HOLD_SLOTS || ratio >= 1.12 || ratio <= 0.92) sell = true;
     } else {
       if (ratio >= TAKE_PROFIT) sell = true;
       else if (ratio <= STOP_LOSS) sell = true;
@@ -192,8 +192,8 @@ function decide(batch: AnyObj): AnyObj[] {
           const score = m.buyers.size + buyShare * 40 - Math.abs(runup - 1.4) * 10;
           cands.push({ mint, score, stake: BigInt(Math.floor(stakeSol * 1e9)), probe: false });
         }
-      } else if (needProbes && m.realSol >= 2.5 && age <= 900 &&
-        m.buyers.size >= 15 && runup <= 2.0 && slot - m.lastTradeSlot <= 20) {
+      } else if (needProbes && m.realSol >= 1.5 && age <= 900 &&
+        m.buyers.size >= 8 && runup <= 3.0 && slot - m.lastTradeSlot <= 20) {
         const stakeSol = Math.min(PROBE_SOL, maxBuySol);
         if (stakeSol >= 0.0105) {
           cands.push({ mint, score: m.buyers.size - 1000, stake: BigInt(Math.floor(stakeSol * 1e9)), probe: true });
